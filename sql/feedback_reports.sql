@@ -55,5 +55,7 @@ CREATE TABLE IF NOT EXISTS feedback_cursor (
 CREATE TABLE IF NOT EXISTS feedback_messages (
   message_id VARCHAR(24) NOT NULL PRIMARY KEY,
   report_id INT UNSIGNED NOT NULL,
+  edited_at VARCHAR(40) NULL,   -- Discord's edited_timestamp of the text collected (an edit after it updates the report)
   KEY report (report_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 02/12/2026: ALTER TABLE feedback_messages ADD COLUMN edited_at VARCHAR(40) NULL AFTER report_id;
