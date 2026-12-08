@@ -2786,6 +2786,111 @@
   ]
  },
  {
+  "en": "Herbalism",
+  "fr": "Herboristerie",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Deft Fingers",
+  "fr": "Doigts agiles",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Herbs gathered 25% faster, everywhere (3 s → 2.25 s). Taught at 400 skill (level 65+) by Northrend's Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, \"Quick Hands in the Frost\", asks for:",
+  "fr": "Herbes cueillies 25% plus vite, partout (3 s → 2,25 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Des mains vives dans le gel », demande :",
+  "ctx": [
+   "professions.summary"
+  ]
+ },
+ {
+  "en": "20 Goldclover",
+  "fr": "20 Trèfles dorés",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "20 Talandra's Rose",
+  "fr": "20 Roses de Talandra",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Mining",
+  "fr": "Minage",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Miner's Rhythm",
+  "fr": "Rythme du mineur",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Ore mined 25% faster, everywhere (3.2 s → 2.4 s). Taught at 400 skill (level 65+) by Northrend's Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, \"Strike Once\", asks for:",
+  "fr": "Minerai extrait 25% plus vite, partout (3,2 s → 2,4 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Frapper une seule fois », demande :",
+  "ctx": [
+   "professions.summary"
+  ]
+ },
+ {
+  "en": "20 Cobalt Ore",
+  "fr": "20 Minerais de cobalt",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "20 Saronite Ore",
+  "fr": "20 Minerais de saronite",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Skinning",
+  "fr": "Dépeçage",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Swift Flaying",
+  "fr": "Dépeçage preste",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "Creatures skinned 25% faster, everywhere (1.5 s → 1.125 s). Taught at 400 skill (level 65+) by Northrend's Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, \"Before the Cold Does\", asks for:",
+  "fr": "Créatures dépecées 25% plus vite, partout (1,5 s → 1,125 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Avant que le froid ne le fasse », demande :",
+  "ctx": [
+   "professions.summary"
+  ]
+ },
+ {
+  "en": "30 Borean Leather",
+  "fr": "30 Cuirs boréens",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
+  "en": "5 Jormungar Scales",
+  "fr": "5 Écailles de jormungar",
+  "ctx": [
+   "professions.name"
+  ]
+ },
+ {
   "en": "Masteries",
   "fr": "Maîtrises",
   "ctx": [

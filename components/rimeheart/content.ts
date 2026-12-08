@@ -2434,6 +2434,98 @@ export const professions = {
         },
       ],
     },
+    // the gathering professions: the Grand Masters' techniques (contrib/wotlk-plus/content/pilote3/gathering.js), the passive spell
+    // (spell book, under the profession) and the items its quest asks for
+    {
+      key: "herb",
+      icon: "trade_herbalism",
+      name: L("Herboristerie", "Herbalism"),
+      specs: [
+        {
+          ref: "spell:105860",
+          icon: "spell_nature_naturetouchgrow",
+          name: L("Doigts agiles", "Deft Fingers"),
+          summary: L(
+            "Herbes cueillies 25% plus vite, partout (3 s → 2,25 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Des mains vives dans le gel », demande :",
+            'Herbs gathered 25% faster, everywhere (3 s → 2.25 s). Taught at 400 skill (level 65+) by Northrend\'s Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, "Quick Hands in the Frost", asks for:',
+          ),
+          crafts: [
+            {
+              ref: "item:36901",
+              icon: "inv_misc_herb_goldclover",
+              q: 1,
+              name: L("20 Trèfles dorés", "20 Goldclover"),
+            },
+            {
+              ref: "item:36907",
+              icon: "inv_misc_herb_talandrasrose",
+              q: 1,
+              name: L("20 Roses de Talandra", "20 Talandra's Rose"),
+            },
+          ],
+        },
+      ],
+    },
+    {
+      key: "mining",
+      icon: "trade_mining",
+      name: L("Minage", "Mining"),
+      specs: [
+        {
+          ref: "spell:105861",
+          icon: "trade_mining",
+          name: L("Rythme du mineur", "Miner's Rhythm"),
+          summary: L(
+            "Minerai extrait 25% plus vite, partout (3,2 s → 2,4 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Frapper une seule fois », demande :",
+            'Ore mined 25% faster, everywhere (3.2 s → 2.4 s). Taught at 400 skill (level 65+) by Northrend\'s Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, "Strike Once", asks for:',
+          ),
+          crafts: [
+            {
+              ref: "item:36909",
+              icon: "inv_ore_cobalt",
+              q: 1,
+              name: L("20 Minerais de cobalt", "20 Cobalt Ore"),
+            },
+            {
+              ref: "item:36912",
+              icon: "inv_ore_saronite_01",
+              q: 1,
+              name: L("20 Minerais de saronite", "20 Saronite Ore"),
+            },
+          ],
+        },
+      ],
+    },
+    {
+      key: "skinning",
+      icon: "inv_misc_pelt_wolf_01",
+      name: L("Dépeçage", "Skinning"),
+      specs: [
+        {
+          ref: "spell:105862",
+          icon: "inv_misc_pelt_wolf_01",
+          name: L("Dépeçage preste", "Swift Flaying"),
+          summary: L(
+            "Créatures dépecées 25% plus vite, partout (1,5 s → 1,125 s). Enseigné à 400 (niveau 65+) par les grands maîtres du Norfendre, à Dalaran, dans la Toundra Boréenne et le Fjord Hurlant. Leur quête, « Avant que le froid ne le fasse », demande :",
+            'Creatures skinned 25% faster, everywhere (1.5 s → 1.125 s). Taught at 400 skill (level 65+) by Northrend\'s Grand Masters in Dalaran, the Borean Tundra and the Howling Fjord. Their quest, "Before the Cold Does", asks for:',
+          ),
+          crafts: [
+            {
+              ref: "item:33568",
+              icon: "inv_misc_leatherscrap_15",
+              q: 1,
+              name: L("30 Cuirs boréens", "30 Borean Leather"),
+            },
+            {
+              ref: "item:38561",
+              icon: "inv_misc_monsterscales_18",
+              q: 1,
+              name: L("5 Écailles de jormungar", "5 Jormungar Scales"),
+            },
+          ],
+        },
+      ],
+    },
   ] as Profession[],
   masteries: L("Maîtrises", "Masteries"),
   specsCount: L("spécialisations", "specializations"),
