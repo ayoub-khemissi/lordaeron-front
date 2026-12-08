@@ -337,6 +337,7 @@ export function Carousel({
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [view, setView] = useState({ from: 0, size: 1 });
 
   const update = () => {
     const el = track.current;
@@ -346,10 +347,17 @@ export function Carousel({
       start: el.scrollLeft < 8,
       end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8,
     });
+    setView({
+      from: el.scrollLeft / el.scrollWidth,
+      size: Math.min(1, el.clientWidth / el.scrollWidth),
+    });
   };
 
   useEffect(() => {
     update();
+    window.addEventListener("resize", update);
+
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   const go = (dir: number) => {
@@ -372,32 +380,61 @@ export function Carousel({
           </div>
         ))}
       </div>
-      <div className="mt-4 flex justify-end gap-3">
-        {[-1, 1].map((dir) => (
-          <Button
+      {/* the arrows on the cards' sides, kept at the middle of the screen while the cards scroll by (sticky in a rail as tall as
+          the cards): below them they were off screen with tall cards */}
+      {[-1, 1].map((dir) => {
+        const hidden = dir < 0 ? edge.start : edge.end;
+
+        return (
+          <div
             key={dir}
-            aria-label={dir < 0 ? "Previous" : "Next"}
+            aria-hidden={hidden}
             className={clsx(
-              "h-auto min-w-0",
-              "grid h-11 w-11 place-items-center rounded-full border border-wow-gold/40 text-wow-gold-light transition hover:border-wow-gold hover:bg-wow-gold/10 data-[disabled=true]:opacity-25",
+              "pointer-events-none absolute inset-y-0 z-10 hidden w-11 sm:block",
+              dir < 0 ? "left-1" : "right-1",
             )}
-            isDisabled={dir < 0 ? edge.start : edge.end}
-            variant="light"
-            onPress={() => go(dir)}
           >
-            <svg
-              fill="none"
-              height="18"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              width="18"
-            >
-              <path d={dir < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
-            </svg>
-          </Button>
-        ))}
-      </div>
+            <div className="sticky top-[calc(50vh-1.375rem)] mt-24">
+              <Button
+                aria-label={dir < 0 ? "Previous" : "Next"}
+                className={clsx(
+                  "h-auto min-w-0",
+                  "grid h-11 w-11 place-items-center rounded-full border border-wow-gold/50 bg-black/70 text-wow-gold-light shadow-lg shadow-black/40 backdrop-blur transition hover:border-wow-gold hover:bg-black/85",
+                  hidden
+                    ? "pointer-events-none opacity-0"
+                    : "pointer-events-auto opacity-100",
+                )}
+                isDisabled={hidden}
+                variant="light"
+                onPress={() => go(dir)}
+              >
+                <svg
+                  fill="none"
+                  height="18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                  width="18"
+                >
+                  <path d={dir < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+                </svg>
+              </Button>
+            </div>
+          </div>
+        );
+      })}
+      {/* where the view is among the cards (swiped on a phone, where the arrows are hidden) */}
+      {view.size < 1 && (
+        <div className="mx-auto mt-2 h-1 w-40 overflow-hidden rounded-full bg-wow-gold/15">
+          <div
+            className="h-full rounded-full bg-wow-gold/70 transition-[margin] duration-150"
+            style={{
+              width: `${view.size * 100}%`,
+              marginLeft: `${view.from * 100}%`,
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }
