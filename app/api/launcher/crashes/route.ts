@@ -17,7 +17,8 @@ import { requestIp } from "@/lib/second-factor";
  *
  *   POST { installId, accountName?, realm?, language?, launcherVersion, lumenveilVersion?, platform?, fileName,
  *          report: the .txt's text, dump?: the .dmp in base64, dumpSize?: its size when it was too big to send,
- *          largeAddressAware?: whether Wow.exe may use 4 GB (launcher 0.1.39) }
+ *          largeAddressAware?: whether Wow.exe may use 4 GB (launcher 0.1.39),
+ *          clientFixes?: whether Wow.exe has the launcher's fixes of the game (11/12/2026) }
  *     -> { id }   (the same report sent again answers its first id)
  */
 
@@ -107,8 +108,8 @@ export async function POST(request: NextRequest) {
 
     const [result] = await websiteDb.query<ResultSetHeader>(
       `INSERT INTO launcher_crashes (ip, install_id, account_name, realm, language, launcher_version, lumenveil_version,
-         platform, large_address_aware, file_name, dump_size)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         platform, large_address_aware, client_fixes, file_name, dump_size)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         ip,
         installId,
@@ -121,6 +122,7 @@ export async function POST(request: NextRequest) {
         typeof body.largeAddressAware === "boolean"
           ? Number(body.largeAddressAware)
           : null,
+        typeof body.clientFixes === "boolean" ? Number(body.clientFixes) : null,
         fileName,
         dumpSize,
       ],
